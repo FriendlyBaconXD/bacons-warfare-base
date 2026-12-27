@@ -1,0 +1,13 @@
+{
+	"title": "Bacon's Warfare Base — Imported (mw19)",
+	"type": "weapon",
+	"tags": [
+		"fun",
+		"realism"
+	],
+	"ignore": [
+		"*.md",
+		"*.gma",
+		"manifest.json"
+	]
+}

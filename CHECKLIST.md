@@ -60,6 +60,16 @@ Reference checklist used while building the addon. Tick items as verified in-gam
 - [x] `bwb_example_rifle` — auto/burst3/semi, falloff, attachment slots populated
 - [ ] In-game (Sandbox): both spawn (Q menu → Bacon's Warfare Base), fire, ADS, reload, burst correctly
 
+## 9b. Import pipeline (Delta Force target)
+- [x] Importer: `tools/bwb-import/import.mjs` (CSV → generated BWB pack, class presets, model-map with stand-in fallback + manifest)
+- [x] Proof pack generated: `imported/mw19-pack/` (M19/MP5/M4A1/725 from MW19 CSV, stand-ins flagged)
+- [x] Proof verified in-game: generated weapons register, CSV stats correct (M4A1 32 dmg/750 RPM, 725 8 pellets/shell reload)
+- [ ] Re-verify NPC damage on generated pack (diagnostic script bug `npc:SetState`, not addon)
+- [ ] Delta Force category 1 — pistols: weapon list + stats CSV, generate pack, in-game verify
+- [ ] Delta Force categories 2–8 in order (SMGs, ARs, shotguns, LMGs, DMRs, snipers, launchers/projectiles)
+- [ ] DF attachments/features per weapon (slots already in generated schema; visuals are Phase 2)
+- [ ] Manual unblock: FModel/CUE4Parse + DF AES key for pak extraction; Blender + Crowbar for mesh conversion (none installed)
+
 ## 9. Hardening
 - [x] Edge cases: switch mid-reload, empty clip, missing model/sound fields (fallbacks), owner disconnect mid-burst
 - [x] `bwb_debug 1` prints resolved stats + attachment stack (`bwb_printstats` concommand)

@@ -1,0 +1,85 @@
+{
+  "sourceCsv": "C:\\Users\\WKEC\\Projects\\MW19-Warzone-BR-Mod\\mod\\weapons_all_eras.csv",
+  "eraFilter": "mw19",
+  "generated": [
+    "bwb_mw19_pi_m19",
+    "bwb_mw19_sm_mp5",
+    "bwb_mw19_ar_m4a1",
+    "bwb_mw19_sh_charlie725"
+  ],
+  "skipped": [],
+  "weapons": [
+    {
+      "className": "bwb_mw19_pi_m19",
+      "weaponId": "iw8_pi_m19_mp",
+      "displayName": "M19",
+      "era": "mw19",
+      "class": "pistol",
+      "tier": "common",
+      "damagePerShot": 34,
+      "rpm": 330,
+      "rangeM": 25,
+      "models": {
+        "viewModel": "models/weapons/v_pistol.mdl",
+        "worldModel": "models/weapons/w_pistol.mdl",
+        "fireSound": null,
+        "standin": true
+      },
+      "standinModel": true
+    },
+    {
+      "className": "bwb_mw19_sm_mp5",
+      "weaponId": "iw8_sm_mp5_mp",
+      "displayName": "MP5",
+      "era": "mw19",
+      "class": "smg",
+      "tier": "common",
+      "damagePerShot": 26,
+      "rpm": 800,
+      "rangeM": 30,
+      "models": {
+        "viewModel": "models/weapons/v_smg1.mdl",
+        "worldModel": "models/weapons/w_smg1.mdl",
+        "fireSound": null,
+        "standin": true
+      },
+      "standinModel": true
+    },
+    {
+      "className": "bwb_mw19_ar_m4a1",
+      "weaponId": "iw8_ar_m4a1_mp",
+      "displayName": "M4A1",
+      "era": "mw19",
+      "class": "ar",
+      "tier": "common",
+      "damagePerShot": 32,
+      "rpm": 750,
+      "rangeM": 45,
+      "models": {
+        "viewModel": "models/weapons/v_ar2.mdl",
+        "worldModel": "models/weapons/w_ar2.mdl",
+        "fireSound": null,
+        "standin": true
+      },
+      "standinModel": true
+    },
+    {
+      "className": "bwb_mw19_sh_charlie725",
+      "weaponId": "iw8_sh_charlie725_mp",
+      "displayName": "725",
+      "era": "mw19",
+      "class": "shotgun",
+      "tier": "common",
+      "damagePerShot": 95,
+      "rpm": 70,
+      "rangeM": 12,
+      "models": {
+        "viewModel": "models/weapons/v_shotgun.mdl",
+        "worldModel": "models/weapons/w_shotgun.mdl",
+        "fireSound": null,
+        "standin": true
+      },
+      "standinModel": true
+    }
+  ]
+}

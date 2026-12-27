@@ -1,0 +1,15 @@
+{
+	"_comment": "Per-weapon or per-class model/sound overrides. Paths are in-game (models/..., sound/...). Copy real Source-native assets (extracted .mdl/.vmt/.vtf/.wav/.ogg) anywhere, then point entries at them; add optional 'viewModelSource'/'worldModelSource' absolute paths and the importer copies them into the pack. Missing entries fall back to stock HL2 stand-ins and are flagged standin=true in manifest.json.",
+	"classes": {
+		"ar": {
+			"viewModel": "models/weapons/v_ar2.mdl",
+			"worldModel": "models/weapons/w_ar2.mdl"
+		}
+	},
+	"iw8_ar_m4a1_mp": {
+		"_comment": "Example: after extracting MW19 M4A1 assets and converting them to Source .mdl, uncomment/point these at the converted files.",
+		"viewModel": "models/weapons/bwb/mw19/v_m4a1.mdl",
+		"worldModel": "models/weapons/bwb/mw19/w_m4a1.mdl",
+		"fireSound": "weapons/bwb/mw19/m4_fire.ogg"
+	}
+}
