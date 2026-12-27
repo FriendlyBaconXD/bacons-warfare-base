@@ -59,24 +59,28 @@ local SCHEMAS = {
 
 function SWEP:GetStat(key, fallback)
 	local section = string.match(key, "^[^.]+")
-	local val = lookup(self[SCHEMAS[section] or ""], key)
+	local subkey = string.sub(key, #section + 2) -- strip "Section." prefix; BWB_Primary holds Damage, not Primary.Damage
+	local val = lookup(self[SCHEMAS[section] or ""], subkey)
+	if val == nil and SCHEMAS[section] == nil then val = lookup(self, key) end
 	if val == nil then val = fallback end
 	if val == nil then return nil end
 
-	for slot, _ in pairs(self.BWB_Slots or {}) do
-		local id = self:GetNW2String("bwb_att_" .. slot, "")
-		local att = id ~= "" and BWB.GetAttachment(id)
-		local mod = att and att.Stats and att.Stats[key]
-		if type(mod) == "number" then
-			val = val + mod
-		elseif type(mod) == "table" and mod.mult then
-			val = val * mod.mult
+	if type(val) == "number" then
+		for slot, _ in pairs(self.BWB_Slots or {}) do
+			local id = self:GetNW2String("bwb_att_" .. slot, "")
+			local att = id ~= "" and BWB.GetAttachment(id)
+			local mod = att and att.Stats and att.Stats[key]
+			if type(mod) == "number" then
+				val = val + mod
+			elseif type(mod) == "table" and mod.mult then
+				val = val * mod.mult
+			end
 		end
-	end
 
-	if key == "Primary.Damage" then val = val * BWB.CVars.DamageMult:GetFloat() end
-	if string.StartWith(key, "Recoil.") then val = val * BWB.CVars.RecoilMult:GetFloat() end
-	if string.find(key, "Spread") then val = val * BWB.CVars.SpreadMult:GetFloat() end
+		if key == "Primary.Damage" then val = val * BWB.CVars.DamageMult:GetFloat() end
+		if string.find(key, "^Recoil%.") then val = val * BWB.CVars.RecoilMult:GetFloat() end
+		if string.find(key, "Spread") then val = val * BWB.CVars.SpreadMult:GetFloat() end
+	end
 
 	local hookVal = hook.Run("BWB_ModifyStat", self, key, val, self:GetOwner())
 	if hookVal ~= nil then val = hookVal end
