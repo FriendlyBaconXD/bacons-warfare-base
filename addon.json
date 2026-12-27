@@ -1,0 +1,6 @@
+{
+	"title": "Bacon's Warfare Base",
+	"type": "weapon",
+	"tags": ["fun", "realism"],
+	"ignore": ["*.md", "*.gma", "icon.png", ".gitignore", ".git/**", "LICENSE"]
+}
