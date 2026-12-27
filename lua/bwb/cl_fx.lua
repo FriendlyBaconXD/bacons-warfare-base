@@ -3,8 +3,12 @@ net.Receive("bwb_fx_fire", function()
 	local wep = net.ReadEntity()
 	if not IsValid(wep) then return end
 
-	local vm = wep.Owner and wep.Owner == LocalPlayer() and wep:GetViewModel()
-	local model = (vm and IsValid(vm) and vm:GetModel() == wep.ViewModel) and vm or wep
+	local owner = wep:GetOwner()
+	local vm = nil
+	if IsValid(owner) and owner == LocalPlayer() then
+		vm = owner:GetViewModel() -- GetViewModel is a Player method, not a Weapon method
+	end
+	local model = (IsValid(vm) and vm:GetModel() == wep.ViewModel) and vm or wep
 
 	local attID = wep.BWB_Effects and wep.BWB_Effects.MuzzleAttachment or 1
 	if model.LookupAttachment then
@@ -18,7 +22,7 @@ net.Receive("bwb_fx_fire", function()
 		end
 	end
 
-	if wep.BWB_Sounds and wep.BWB_Sounds.Fire and wep:GetOwner():IsPlayer() then
-		wep:GetOwner():EmitSound(wep.BWB_Sounds.Fire, 90, 100, 0.6, CHAN_WEAPON)
+	if IsValid(owner) and owner:IsPlayer() and wep.BWB_Sounds and wep.BWB_Sounds.Fire then
+		owner:EmitSound(wep.BWB_Sounds.Fire, 90, 100, 0.6, CHAN_WEAPON)
 	end
 end)

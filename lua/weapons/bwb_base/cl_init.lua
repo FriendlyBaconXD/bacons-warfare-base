@@ -28,7 +28,6 @@ function SWEP:PreDrawViewModel(vm, _, _)
 		end
 	end
 
-	vm:SetWeaponVisible(true)
 end
 
 function SWEP:TranslateFOV()
