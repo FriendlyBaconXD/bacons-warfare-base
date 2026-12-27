@@ -98,8 +98,10 @@ importer format → generated pack → assets via model-map → in-game verify
 ### Delta Force install inventory (verified 2026-12-27)
 
 - UE paks (no IoStore `.utoc` in `Content`): `Game/DeltaForce/Content/Paks/pakchunk*-WindowsClient.pak`
-  (multi-GB chunks), exe `Game/DeltaForceClient.exe`. Pak **indexes are
-  encrypted** (first bytes are not a standard plaintext pak header).
+  (multi-GB chunks), exe `Game/DeltaForceClient.exe`. The standard UE pak
+  footer magic **is present** in `pak-0-0-pakchunk1-WindowsClient.pak`, so
+  indexes may be readable without a key — worth testing with FModel/CUE4Parse
+  before assuming AES decryption is required.
 - No UE extraction tooling is installed on this machine (no FModel /
   CUE4Parse / UModel / retoc / AssetRipper found), and no Blender/Crowbar
   either. There is no maintained public "Delta Force pak extractor" repo
@@ -107,9 +109,10 @@ importer format → generated pack → assets via model-map → in-game verify
 
 ### Blockers for real DF assets (in order)
 
-1. **Pak decryption/extraction**: FModel (or CUE4Parse) + the DF AES key for
-   the current build. The key is not in plaintext anywhere official; it must
-   be obtained from the running game/build (dumper tools) — manual step.
+1. **Pak extraction**: install FModel or CUE4Parse/retoc and try opening a
+   DF chunk (footer magic suggests the index may be unencrypted; if entries
+   list but data won't decrypt, the DF AES key for the current build is
+   needed — obtainable only from the running game/build, a manual step).
 2. **Mesh/texture conversion**: Blender + Crowbar (or Blender SMD export) →
    `studiomdl.exe` (ships with GMod `bin/`); textures → VTF via `vtex`/`VTFCmd`.
    Neither Blender nor Crowbar is installed yet.
