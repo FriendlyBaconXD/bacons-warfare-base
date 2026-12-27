@@ -1,0 +1,8 @@
+weapon_id,display_name,era,class,tier,damage_per_shot,rpm,dps,range_m,firemodes,clip_size,reload_time,reload_time_empty,deploy_time,notes
+df_glock17,Glock17,deltaforce,pistol,common,27,462,208,27,semi,17,2.1,2.2,0.2,DF RecId 18070000010 (Handgun 1-1); FireInterval 0.13; ValidDist 2700cm; DamagePointValue default row
+df_glock18c,Glock18C,deltaforce,pistol,common,23,1172,449,10,auto,17,1.7,1.8,0.2,DF RecId 18070000005 (Handgun 2-1); FireInterval 0.0512; ValidDist 1000cm
+df_r357,R357,deltaforce,pistol,common,56,182,170,35,semi,6,3.5,3.5,0.33,DF RecId 18070000003 (Handgun 2-2); model folder ColtPython; FireInterval 0.33; ValidDist 3500cm
+df_deagle,Desert Eagle,deltaforce,pistol,common,56,207,193,15,semi,7,2.1,2.2,0.2,DF RecId 18070000004 (Handgun 2-3); FireInterval 0.29; ValidDist 1500cm
+df_92fs,92FS,deltaforce,pistol,common,34,375,213,22,burst3,12,2.1,2.3,0.2,DF RecId 18070000006 (Handgun 2-4); model folder 92F; BurstFireBulletCount 3; FireInterval 0.16; ValidDist 2200cm
+df_cf98a,CF98-A,deltaforce,pistol,common,34,375,213,27,semi,15,2.1,2.1,0.2,DF RecId 18070000002 (Handgun 2-5); model folder CF98A; FireInterval 0.16; ValidDist 2700cm
+df_m1911,M1911,deltaforce,pistol,common,40,373,249,15,semi,7,2.1,2.2,0.2,DF RecId 18070000033 (Handgun 2-6); FireInterval 0.161; ValidDist 1500cm

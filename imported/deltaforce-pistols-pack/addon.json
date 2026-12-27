@@ -1,0 +1,13 @@
+{
+	"title": "Bacon's Warfare Base — Imported (deltaforce)",
+	"type": "weapon",
+	"tags": [
+		"fun",
+		"realism"
+	],
+	"ignore": [
+		"*.md",
+		"*.gma",
+		"manifest.json"
+	]
+}

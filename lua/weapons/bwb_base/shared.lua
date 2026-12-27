@@ -325,6 +325,7 @@ function SWEP:BWB_FireBulletsServer()
 
 		local remaining = penBudget
 		local origin, direction, skip = src, dir, o
+		local lastHitEnt = nil -- penetration passes must not damage the same entity twice with one bullet
 		for _pass = 1, 6 do
 			local tr = util.TraceLine({ start = origin, endpos = origin + direction * range, filter = skip, mask = MASK_SHOT })
 			local dist = tr.StartPos:Distance(tr.HitPos)
@@ -333,7 +334,8 @@ function SWEP:BWB_FireBulletsServer()
 			if dist > fmin then falloff = math.Clamp(1 - (dist - fmin) / math.max(fmax - fmin, 1) * 0.6, 0.4, 1) end
 
 			if tr.Hit then
-				if IsValid(tr.Entity) and tr.Entity ~= o and (tr.Entity:IsPlayer() or tr.Entity:IsNPC()) then
+				if IsValid(tr.Entity) and tr.Entity ~= o and tr.Entity ~= lastHitEnt and (tr.Entity:IsPlayer() or tr.Entity:IsNPC()) then
+					lastHitEnt = tr.Entity
 					local di = DamageInfo()
 					di:SetAttacker(o)
 					di:SetInflictor(self)
