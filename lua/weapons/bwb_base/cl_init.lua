@@ -34,5 +34,5 @@ end
 function SWEP:TranslateFOV()
 	local base = self:GetStat("ADS.ViewModelFOV", 55)
 	local ads = self:GetNW2Float("bwb_ads", self.ADSAmt or 0)
-	return math.Lerp(ads, self.BWB_ViewModel and self.BWB_ViewModel.FOV or 62, base)
+	return Lerp(ads, self.BWB_ViewModel and self.BWB_ViewModel.FOV or 62, base)
 end

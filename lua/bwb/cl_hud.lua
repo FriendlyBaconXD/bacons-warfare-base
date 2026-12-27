@@ -9,7 +9,8 @@ local function drawHUD()
 	if not BWB.CVars.Crosshair:GetBool() then return end
 
 	local ads = wep:GetNW2Float("bwb_ads", 0)
-	local spread = wep:BWB_CurrentSpread()
+	local ok, spread = pcall(function() return wep:BWB_CurrentSpread() end)
+	if not ok then spread = 0.02 end
 	local gap = 8 + spread * 900 * (1 - ads * 0.6)
 	local cx, cy = ScrW() / 2, ScrH() / 2
 

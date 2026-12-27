@@ -210,7 +210,7 @@ end
 -- ===== Spread / recoil =====
 function SWEP:BWB_CurrentSpread()
 	local ads = self:GetNW2Float("bwb_ads", self.ADSAmt or 0)
-	local spread = math.Lerp(ads, self:GetStat("Primary.SpreadHip", 0.02), self:GetStat("Primary.SpreadADS", 0.006))
+	local spread = Lerp(ads, self:GetStat("Primary.SpreadHip", 0.02), self:GetStat("Primary.SpreadADS", 0.006))
 	local o = self:GetOwner()
 	if IsValid(o) then
 		local vel = o:GetVelocity():Length2D()
@@ -466,5 +466,5 @@ end
 -- FOV kick while ADS (client only, harmless on server)
 function SWEP:AdjustMouseSensitivity()
 	local ads = self:GetNW2Float("bwb_ads", 0)
-	return math.Lerp(ads, 1, 0.6)
+	return Lerp(ads, 1, 0.6)
 end
